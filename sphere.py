@@ -1,17 +1,20 @@
-# inspiration code for Python Unit Testing Project
+import math
 
-def surfaceArea():
-    pass
+def volume(radius: float) -> float:
+    """Return the volume of a sphere with the given radius."""
+    return (4.0 / 3.0) * math.pi * (radius ** 3)
 
-def volume():
-    pass
+def main():
+    print("Sphere Volume Calculator")
+    r_str = input("Enter radius: ")
+    try:
+        r = float(r_str)
+    except ValueError:
+        print("Please enter a valid number.")
+        return
 
-def prompt():
-    print()
-    print("------------------------------------------------------------")
-    print("PYTHON PROGRAM TO FIND THE VOLUME OF A SPHERE")
-    print("------------------------------------------------------------")
-    radius = int(input("Please Enter the radius :"))
+    vol = volume(r)
+    print(f"Volume of a sphere with radius {r} is {vol:.3f}")
 
-if __name__ == '__main__':
-    prompt()
+if __name__ == "__main__":
+    main()
